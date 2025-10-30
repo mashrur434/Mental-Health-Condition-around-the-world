@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mental Health Condition Around The world</title>
+  
+</head>
+<body>
+  <h1>Mental Health Condition Around The world</h1>
+
+  <form action="/predict" method="POST">
+
+    
+
+  
+  <label for="GENDER">Gender</label><br>
+    <select name="Gender" id="Gender">
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      
+    </select><br><br>
+
+    
+      <label for="Country" >Select Country</label><br>
+              <select  name="Country" id="Country" required>
+                {% for Country in Countrys %}
+                  <option value="{{ Country }}">{{ Country }}</option>
+                {% endfor %}
+              </select><br><br>
+            
+
+    
+
+           <label for="Occupation" >Select Occupation</label><br>
+              <select  name="Occupation" id="Occupation" required>
+                {% for Occupation in Occupations %}
+                  <option value="{{ Occupation }}">{{ Occupation }}</option>
+                {% endfor %}
+              </select><br><br>
+
+
+    <label for="FamilyHistory">FamilyHistory</label><br>
+    <select name="FamilyHistory" required>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select><br><br>
+
+    <label for="Treatment">Treatment</label><br>
+    <select name="Treatment" required>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select><br><br>
+
+     <label for="MentalHealthHistory">MentalHealthHistory</label><br>
+    <select name="MentalHealthHistory" id="MentalHealthHistory">
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="Maybe">Maybe</option>
+      
+    </select><br><br>
+
+
+    <label for="IncreasingStress">IncreasingStress</label><br>
+    <select name="IncreasingStress" id="IncreasingStress">
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="Maybe">Maybe</option>
+      
+    </select><br><br>
+
+
+   <label for="MoodSwings">MoodSwings</label><br>
+    <select name="MoodSwings" id="MoodSwings">
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+      
+    </select><br><br>
+
+    <label for="SocialWeakness">SocialWeakness</label><br>
+    <select name="SocialWeakness" id="SocialWeakness">
+      <option value="Yes">Yes</option>
+      <option value="Medium">No</option>
+      <option value="Maybe">Maybe</option>
+      
+    </select><br><br>
+
+     <label for="CopingStruggles">CopingStruggles</label><br>
+    <select name="CopingStruggles" required>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select><br><br>
+
+
+    
+
+  
+    <button type="submit">Predict Mental Health Condition</button>
+  </form>
+
+  {% if prediction %}
+    <h3 style="color:green;">Prediction: {{ prediction }}</h3>
+  {% endif %}
+</body>
+</html>
